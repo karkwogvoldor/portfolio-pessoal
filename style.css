@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap');
 
+/* Base e variáveis — estilos globais usados em toda a página. */
 * {
     margin: 0;
     padding: 0;
@@ -37,6 +38,10 @@ body {
     flex-direction: column;
 }
 
+.main {
+    flex: 1;
+}
+
 .page-anchor {
     position: absolute;
     top: 0;
@@ -45,6 +50,7 @@ body {
     height: 1px;
 }
 
+/* Barra superior — cabeçalho fixo usado no elemento .topbar. */
 .logo {
     font-family: 'Syne', sans-serif;
     font-weight: 700;
@@ -126,7 +132,7 @@ body {
     scroll-margin-top: 72px;
 }
 
-/* HERO */
+/* Hero — apresentação inicial usada na seção .hero. */
 .hero {
     position: relative;
     display: grid;
@@ -462,6 +468,7 @@ body {
     width: 44%;
 }
 
+/* Ajustes do hero em telas pequenas — versão mobile da seção .hero. */
 @media (max-width: 860px) {
     .hero {
         grid-template-columns: 1fr;
@@ -497,7 +504,7 @@ body {
 
 }
 
-/* PROJECTS */
+/* Projetos — cards, detalhes dinâmicos e lightbox da seção #projetos. */
 .section-label {
     padding: 0 24px;
     font-size: 11px;
@@ -560,8 +567,7 @@ body {
     outline-offset: -4px;
 }
 
-.projects-nav,
-.projects-next {
+.projects-nav {
     position: absolute;
     top: 50%;
     width: 38px;
@@ -590,19 +596,16 @@ body {
     right: 16px;
 }
 
-.projects-nav.is-hidden,
-.projects-next.is-hidden {
+.projects-nav.is-hidden {
     opacity: 0;
     pointer-events: none;
 }
 
-.projects-nav:disabled,
-.projects-next:disabled {
+.projects-nav:disabled {
     cursor: default;
 }
 
-.projects-nav:hover,
-.projects-next:hover {
+.projects-nav:hover {
     border-color: var(--accent);
 }
 
@@ -957,7 +960,7 @@ body.has-lightbox {
     color: var(--muted);
 }
 
-/* ABOUT STRIP */
+/* Faixa de resumo — informações complementares após a seção de tecnologias. */
 .about-strip {
     margin: 48px 0 0;
     border-top: 1px solid var(--border);
@@ -982,31 +985,7 @@ body.has-lightbox {
     line-height: 1.7;
 }
 
-.about-list {
-    display: grid;
-    gap: 10px;
-    margin-top: 16px;
-    padding-left: 18px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.about-list strong {
-    color: var(--text);
-    font-weight: 500;
-}
-
-.sobre-bio.about-closing {
-    margin-top: 30px;
-    color: var(--accent);
-}
-
-.main {
-    flex: 1;
-}
-
-/* SOBRE MIM */
+/* Sobre mim — biografia, fotos e chamada para projetos na seção #sobre. */
 .sobre {
     font-family: 'IBM Plex Mono', monospace;
     background: #0d0d0d;
@@ -1102,6 +1081,26 @@ body.has-lightbox {
     margin: 0 0 28px;
 }
 
+.about-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.about-list strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.sobre-bio.about-closing {
+    margin-top: 30px;
+    color: var(--accent);
+}
+
 .sobre-topic {
     margin-top: 32px;
 }
@@ -1182,7 +1181,7 @@ body.has-lightbox {
     border-color: rgba(180, 190, 120, 0.45);
 }
 
-/* EXPERIENCIAS */
+/* Experiências — linha do tempo profissional na seção #experiencias. */
 .exp {
     font-family: 'IBM Plex Mono', monospace;
     background: #0a0a09;
@@ -1351,7 +1350,7 @@ body.has-lightbox {
     background: rgba(200, 240, 96, 0.04);
 }
 
-/* TECNOLOGIAS */
+/* Tecnologias — grade de competências exibida na seção #tecnologias. */
 
 .tech {
     font-family: 'IBM Plex Mono', monospace;
@@ -1446,7 +1445,7 @@ body.has-lightbox {
     color: #6b6960;
 }
 
-/* CONTATO */
+/* Contato e rodapé — formulário, redes sociais e navegação final da página. */
 .contato {
     font-family: 'IBM Plex Mono', monospace;
     background: #0a0a09;
@@ -1648,12 +1647,14 @@ body.has-lightbox {
     color: #e8e6e0;
 }
 
+/* Grade de tecnologias em telas médias — reduz o número de colunas. */
 @media (max-width: 1500px) {
     .tech-grid {
         grid-template-columns: repeat(4, minmax(190px, 1fr));
     }
 }
 
+/* Grade de tecnologias em telas pequenas — mantém duas colunas legíveis. */
 @media (max-width: 860px) {
     .tech-grid {
         grid-template-columns: repeat(2, minmax(160px, 1fr));
