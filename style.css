@@ -126,6 +126,7 @@ body {
 #inicio,
 #sobre,
 #projetos,
+#achievements,
 #experiencias,
 #tecnologias,
 #contato {
@@ -419,8 +420,8 @@ body {
 
 .pre-about-style {
     position: relative;
-    min-height: 420px;
-    padding: 46px 48px;
+    min-height: 150px;
+    padding: 24px 48px;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
     background:
@@ -450,7 +451,7 @@ body {
     position: absolute;
     left: 48px;
     right: 48px;
-    bottom: 46px;
+    bottom: 22px;
     display: grid;
     gap: 16px;
 }
@@ -492,8 +493,8 @@ body {
     }
 
     .pre-about-style {
-        min-height: 260px;
-        padding: 38px 24px;
+        min-height: 130px;
+        padding: 24px;
     }
 
     .pre-about-style::before,
@@ -505,14 +506,13 @@ body {
 }
 
 /* Projetos — cards, detalhes dinâmicos e lightbox da seção #projetos. */
-.section-label {
-    padding: 0 24px;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 2px;
+.label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-bottom: 16px;
-    margin-top: 48px;
+    color: #7a8a3a;
+    margin-bottom: 40px;
 }
 
 .projects-section {
@@ -694,15 +694,30 @@ body {
     max-width: 1080px;
 }
 
-.project-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 12px;
+.project-gallery-shell {
+    position: relative;
 }
 
-.project-gallery-item {
+.project-gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(640px, calc(100vw - 96px));
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.project-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.project-gallery-item,
+.project-gallery-video {
+    aspect-ratio: 16 / 9;
     border: 1px solid var(--border);
     background: var(--surface);
+    overflow: hidden;
     padding: 0;
     cursor: pointer;
 }
@@ -712,12 +727,50 @@ body {
     outline-offset: 3px;
 }
 
-.project-gallery-item img {
+.project-gallery-item img,
+.project-gallery-video video {
     width: 100%;
-    min-height: 180px;
-    max-height: 360px;
+    height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.project-gallery-video {
+    cursor: default;
+}
+
+.project-gallery-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    transform: translateY(-50%);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 0;
+    transition: border-color 0.2s, opacity 0.2s;
+}
+
+.project-gallery-nav:hover {
+    border-color: var(--accent);
+}
+
+.project-gallery-nav.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.project-gallery-prev {
+    left: 12px;
+}
+
+.project-gallery-next {
+    right: 12px;
 }
 
 .project-embed-wrap {
@@ -864,16 +917,26 @@ body.has-lightbox {
 .project-expanded-links a {
     border: 1px solid var(--border);
     color: var(--text);
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
     letter-spacing: 1px;
     text-decoration: none;
     text-transform: uppercase;
-    padding: 9px 12px;
+    padding: 11px 15px;
 }
 
 .project-expanded-links a:hover {
     border-color: var(--accent);
     color: var(--accent);
+}
+
+.github-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
 }
 
 .card-top {
@@ -922,7 +985,38 @@ body.has-lightbox {
     font-weight: 600;
     color: var(--text);
     line-height: 1.3;
-    flex: 1;
+    min-height: 39px;
+}
+
+.project-status {
+    align-self: flex-start;
+    border: 1px solid currentColor;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    line-height: 1;
+    padding: 5px 7px;
+    text-transform: uppercase;
+}
+
+.project-status::before {
+    content: "[ ";
+}
+
+.project-status::after {
+    content: " ]";
+}
+
+.project-status.is-in-progress {
+    background: rgba(240, 192, 96, 0.08);
+    border-color: rgba(240, 192, 96, 0.35);
+    color: #f0c060;
+}
+
+.project-status.is-completed {
+    background: rgba(122, 154, 58, 0.1);
+    border-color: rgba(122, 154, 58, 0.4);
+    color: #9ac65a;
 }
 
 .card-desc {
@@ -944,11 +1038,19 @@ body.has-lightbox {
 }
 
 .card-links a {
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
     color: var(--muted);
     text-decoration: none;
     transition: color 0.2s;
     padding: 3px 0;
+}
+
+.card-links .github-icon {
+    width: 14px;
+    height: 14px;
 }
 
 .card-links a:hover {
@@ -958,6 +1060,104 @@ body.has-lightbox {
 .card-year {
     font-size: 11px;
     color: var(--muted);
+}
+
+/* Achievements — conquistas compactas exibidas entre projetos e experiências. */
+.achievements {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 72px 48px;
+}
+
+.achievements-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.achievements-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7a8a3a;
+    margin-bottom: 40px;
+}
+
+.achievements-total {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.achievement-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 156px;
+    padding: 18px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.achievement-card:hover {
+    background: var(--surface);
+    border-color: rgba(200, 240, 96, 0.35);
+}
+
+.achievement-top,
+.achievement-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.achievement-type {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.achievement-trophy {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.achievement-title {
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: auto 0 18px;
+}
+
+.achievement-bottom a {
+    color: var(--muted);
+    font-size: 11px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.achievement-bottom a:hover {
+    color: var(--accent);
+}
+
+.achievement-xp {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.5px;
 }
 
 /* Faixa de resumo — informações complementares após a seção de tecnologias. */
@@ -1191,10 +1391,11 @@ body.has-lightbox {
 
 .exp-label {
     font-size: 10px;
+    font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #6b6960;
-    margin-bottom: 56px;
+    color: #7a8a3a;
+    margin-bottom: 40px;
 }
 
 .exp-timeline {
@@ -1350,6 +1551,115 @@ body.has-lightbox {
     background: rgba(200, 240, 96, 0.04);
 }
 
+/* Formação Acadêmica — seção de cursos e certificações na #formacao. */
+
+.education {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #0a0a09;
+    padding: 80px 48px;
+    border-top: 1px solid #222220;
+}
+
+.education-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7a8a3a;
+    margin-bottom: 40px;
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    border-top: 1px solid #222220;
+    border-left: 1px solid #222220;
+}
+
+.education-card {
+    background: transparent;
+    border-right: 1px solid #222220;
+    border-bottom: 1px solid #222220;
+    padding: 24px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 160px;
+    text-align: left;
+}
+
+.education-card:hover {
+    background: #111110;
+    box-shadow: inset 0 -2px 0 #7a8a3a;
+}
+
+.education-institution {
+    font-size: 10px;
+    color: #6b6960;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+.education-course {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e8e6e0;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.education-period {
+    font-size: 11px;
+    color: #6b6960;
+    letter-spacing: 0.04em;
+    margin-bottom: auto;
+}
+
+.education-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 0.5px solid rgba(122, 138, 58, 0.2);
+    gap: 12px;
+}
+
+.education-status {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 2px;
+    background: rgba(122, 138, 58, 0.15);
+    color: #7a8a3a;
+}
+
+.education-status.is-completed {
+    background: rgba(122, 138, 58, 0.15);
+    color: #7a8a3a;
+}
+
+.education-status.is-in-progress {
+    background: rgba(200, 240, 96, 0.1);
+    color: #c8f060;
+}
+
+.education-bottom a {
+    font-size: 11px;
+    color: #7a8a3a;
+    text-decoration: none;
+    transition: color 0.2s;
+    margin-left: auto;
+}
+
+.education-bottom a:hover {
+    color: #c8f060;
+}
+
 /* Tecnologias — grade de competências exibida na seção #tecnologias. */
 
 .tech {
@@ -1361,10 +1671,11 @@ body.has-lightbox {
 
 .tech-label {
     font-size: 10px;
+    font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #6b6960;
-    margin-bottom: 56px;
+    color: #7a8a3a;
+    margin-bottom: 40px;
 }
 
 .tech-grid {
@@ -1459,10 +1770,11 @@ body.has-lightbox {
 
 .contato-label {
     font-size: 10px;
+    font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #6b6960;
-    margin-bottom: 24px;
+    color: #7a8a3a;
+    margin-bottom: 40px;
 }
 
 .contato-heading {
@@ -1656,6 +1968,20 @@ body.has-lightbox {
 
 /* Grade de tecnologias em telas pequenas — mantém duas colunas legíveis. */
 @media (max-width: 860px) {
+    .achievements {
+        padding: 56px 24px;
+    }
+
+    .achievements-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
     .tech-grid {
         grid-template-columns: repeat(2, minmax(160px, 1fr));
     }
